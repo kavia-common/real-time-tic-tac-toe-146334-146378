@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
+/* Ocean Professional Theme Variables */
 :root {
-  --color-primary: #000000;
-  --color-secondary: #FFFFFF;
-  --color-accent: #3B82F6;
-  --color-background: #FFFFFF;
+  --color-primary: #2563EB;
+  --color-secondary: #F59E0B;
+  --color-success: #F59E0B;
+  --color-error: #EF4444;
+  --color-background: #f9fafb;
+  --color-surface: #ffffff;
+  --color-text: #111827;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  padding: 0;
-  margin: 0;
 }
 
-html,
-body {
+html, body {
   max-width: 100vw;
   overflow-x: hidden;
-  background-color: var(--color-background);
-  color: var(--color-primary);
+  background: var(--color-background);
+  color: var(--color-text);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
 }
+
+/* Layout helpers */
+.container-pro {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 1rem;
+  background-image: radial-gradient(40rem 40rem at 80% 10%, rgba(37, 99, 235, 0.08), transparent),
+    radial-gradient(30rem 30rem at 10% 90%, rgba(245, 158, 11, 0.08), transparent);
+}
+
+/* Cards and surfaces */
+.card {
+  background: var(--color-surface);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 1rem;
+  box-shadow: 0 1px 1px rgba(2, 6, 23, 0.04), 0 8px 24px rgba(2, 6, 23, 0.06);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  border-radius: .75rem;
+  padding: .5rem .875rem;
+  font-weight: 500;
+  transition: all .2s ease;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+}
+.btn-primary:hover { filter: brightness(0.95); }
+
+.btn-amber {
+  background: var(--color-secondary);
+  color: white;
+}
+.btn-amber:hover { filter: brightness(0.95); }

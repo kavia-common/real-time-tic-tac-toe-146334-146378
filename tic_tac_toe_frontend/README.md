@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ocean Tic Tac Toe (Next.js Frontend)
 
-## Getting Started
+A modern, responsive web-based Tic Tac Toe UI with real-time two-player gameplay. Styled with the "Ocean Professional" theme (blues, amber accents, subtle gradients, rounded corners, minimalist).
 
-First, run the development server:
+## Features
+- Real-time two-player Tic Tac Toe via WebSocket
+- Centered board with header, player status, and controls below
+- Ocean Professional theme with smooth transitions and subtle gradients
+- Responsive design for desktop and mobile
 
+## Quick Start
+
+1) Install dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2) Configure environment
+- Copy `.env.example` to `.env` and set the websocket endpoint:
+```
+NEXT_PUBLIC_WS_URL=ws://localhost:8080
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3) Run the dev server
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4) Open the app
+- Visit http://localhost:3000
+- A room is generated automatically via `?room=<id>` in the URL
+- Share the URL to let another player join and play in real-time
 
-## Learn More
+## Build and Start (standalone container)
+```bash
+npm run build
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Architecture Overview
+- App Router (Next.js 15)
+- Components:
+  - Header: App title and theme tag
+  - Board: 3x3 grid with interaction and hover states
+  - StatusBar: Turn indicator, winner/draw status, player assignment, and player count
+  - Controls: New Game (reset) and Copy Link
+- WebSocket client: `src/lib/wsClient.ts` reads `NEXT_PUBLIC_WS_URL`, reconnects, and provides subscribe/send helpers.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Public Interfaces
+- WebSocket client (src/lib/wsClient.ts)
+  - getWS(): returns a singleton client instance
+  - subscribe(callback): listen to messages; returns unsubscribe function
+  - send(message): send a structured WSMessage to backend
+  - close(): close the connection and stop reconnect
+- Components:
+  - Header, Board, StatusBar, Controls
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Theme
+- Theme configuration in `src/theme/theme.ts`
+- Global styles and utilities in `src/app/globals.css`
+- Colors:
+  - Primary: #2563EB
+  - Secondary (Amber): #F59E0B
+  - Error: #EF4444
+  - Background: #f9fafb
+  - Surface: #ffffff
+  - Text: #111827
 
-## Deploy on Vercel
+## Backend Expectation
+The frontend expects a real-time backend WebSocket server at `NEXT_PUBLIC_WS_URL` that understands messages:
+- Outgoing: `{ type: "join", roomId }`, `{ type: "move", index }`, `{ type: "reset" }`
+- Incoming: `{ type: "assign", symbol }`, `{ type: "players", count }`, `{ type: "state", board, current, winner }`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Winner values can be `"X"`, `"O"`, or `"DRAW"`; board is an array of 9 entries (`"X"`, `"O"`, or `""`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+MIT
